@@ -1,0 +1,29 @@
+### Salud del Gateway
+GET http://localhost:8080/health
+
+### Registrar cliente
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jean Mendoza",
+  "email": "jean@example.com",
+  "password": "Seguro2026"
+}
+
+### Iniciar sesión
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jean@example.com",
+  "password": "Seguro2026"
+}
+
+### Perfil (reemplace TOKEN)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer TOKEN
+
+### Catálogo protegido
+GET http://localhost:8080/api/products?page=1&size=20
+Authorization: Bearer TOKEN

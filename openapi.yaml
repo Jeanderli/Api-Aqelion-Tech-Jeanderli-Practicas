@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: Aqelion Tech Store API
+  version: 1.0.0
+  description: API Gateway para autenticación y catálogo de una tienda tecnológica.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Salud del Gateway
+      responses:
+        '200': { description: Operativo }
+  /api/auth/register:
+    post:
+      summary: Registrar cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201': { description: Usuario registrado }
+        '400': { description: Datos inválidos }
+        '409': { description: Correo existente }
+  /api/auth/login:
+    post:
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { description: Autenticación correcta }
+        '401': { description: Credenciales incorrectas }
+  /api/auth/me:
+    get:
+      summary: Perfil actual
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Perfil del usuario }
+        '401': { description: Token inválido }
+  /api/products:
+    get:
+      summary: Listar productos
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: Página de productos }
+    post:
+      summary: Crear producto
+      description: Requiere rol ADMIN.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductRequest' }
+      responses:
+        '201': { description: Producto creado }
+        '403': { description: Rol insuficiente }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100, example: Jean Mendoza }
+        email: { type: string, format: email, example: jean@example.com }
+        password: { type: string, format: password, minLength: 8, maxLength: 72, example: Seguro2026 }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+    ProductRequest:
+      type: object
+      required: [sku, name, price, stock]
+      properties:
+        sku: { type: string, example: KEY-001 }
+        name: { type: string, example: Teclado mecánico }
+        description: { type: string, example: Switch azul }
+        price: { type: number, minimum: 0, example: 59.9 }
+        stock: { type: integer, minimum: 0, example: 20 }

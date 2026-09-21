@@ -1,0 +1,38 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+    encode zstd gzip
+
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+    }
+
+    handle /health {
+        header Content-Type "application/json"
+        respond `{ "service": "caddy-gateway", "status": "UP" }` 200
+    }
+
+    handle /api/auth/* {
+        reverse_proxy auth-service:3001
+    }
+
+    handle /api/products* {
+        reverse_proxy catalog-service:3002
+    }
+
+    handle {
+        header Content-Type "application/json"
+        respond `{ "error": "NOT_FOUND" }` 404
+    }
+
+    log {
+        output stdout
+        format json
+    }
+}
