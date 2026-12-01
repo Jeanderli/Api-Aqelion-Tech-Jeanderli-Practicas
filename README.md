@@ -1,4 +1,15 @@
-# Aqelion Tech Store API
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:00e5ff&height=170&section=header&text=Aqelion%20Tech%20API&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Microservicios%20%C2%B7%20JWT%20%C2%B7%20API%20Gateway&descAlignY=60&descSize=18" width="100%" alt="Aqelion Tech Store API" />
+
+![Node.js](https://img.shields.io/badge/Node.js-0d1117?style=for-the-badge&logo=nodedotjs&logoColor=00e5ff)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0d1117?style=for-the-badge&logo=postgresql&logoColor=00e5ff)
+![Docker](https://img.shields.io/badge/Docker-0d1117?style=for-the-badge&logo=docker&logoColor=00e5ff)
+![Caddy](https://img.shields.io/badge/Caddy-0d1117?style=for-the-badge&logo=caddy&logoColor=00e5ff)
+![JWT](https://img.shields.io/badge/JWT-0d1117?style=for-the-badge&logo=jsonwebtokens&logoColor=00e5ff)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-0d1117?style=for-the-badge&logo=openapiinitiative&logoColor=00e5ff)
+
+</div>
 
 API de ejemplo para una tienda tecnológica, construida con microservicios, PostgreSQL, Docker, Caddy y autenticación JWT.
 
@@ -169,3 +180,9 @@ docker compose up --build -d
 ## Decisiones de diseño y próximos pasos
 
 Esta versión usa autenticación JWT sin estado, adecuada para separar servicios. Para producción conviene añadir rotación mediante refresh tokens revocables, migraciones versionadas, un gestor de secretos, HTTPS en un proxy perimetral, OpenTelemetry, copias de seguridad, CI/CD y pruebas de integración. Si el sistema crece, los eventos de negocio pueden comunicarse mediante RabbitMQ o Kafka, evitando dependencias síncronas innecesarias.
+
+## Autor
+
+**Jeanderli Mendoza** — [@Jeanderli](https://github.com/Jeanderli)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00e5ff,100:0d1117&height=90&section=footer" width="100%" alt="" />
